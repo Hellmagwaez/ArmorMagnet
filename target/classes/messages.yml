@@ -1,0 +1,70 @@
+# ====================================
+# Сообщения на русском языке
+# ====================================
+
+messages:
+  # Команды
+  command:
+    no-permission: "§cУ вас нет прав на выполнение этой команды!"
+    invalid-command: "§cНеверная команда! Введите /copperarmor help"
+    player-only: "§cЭтакоманда работает только для игроков!"
+
+  # Помощь
+  help:
+    header: "§6====== CopperArmorMagnet - Справка ======"
+    give: "§e/copperarmor give <игрок> <тип> §7- Получить улучшенную броню"
+    reload: "§e/copperarmor reload §7- Перезагрузить конфиг"
+    status: "§e/copperarmor status [игрок] §7- Проверить статус брони"
+    toggle: "§e/copperarmor toggle §7- Включить/выключить магнит"
+    help: "§e/copperarmor help §7- Показать эту справку"
+    footer: "§6=========================================="
+
+  # Give команда
+  give:
+    success: "§a✓ Дано %player% улучшенную броню (%type%)"
+    invalid-type: "§cНеверный тип брони! Доступные: helmet, chestplate, leggings, boots"
+    types: "§eДоступные типы: §fhelmet (шлем), chestplate (нагрудник), leggings (штаны), boots (ботинки)"
+
+  # Reload команда
+  reload:
+    success: "§a✓ Конфиг успешно перезагружен!"
+    error: "§cОшибка при перезагрузке конфига!"
+
+  # Status команда
+  status:
+    header: "§6====== Статус брони: %player% ======"
+    helmet: "Шлем: %status%"
+    chestplate: "Нагрудник: %status%"
+    leggings: "Штаны: %status%"
+    boots: "Ботинки: %status%"
+    full-set: "Полный сет: %status%"
+    magnet-active: "Магнит активен: %status%"
+    footer: "§6=================================="
+    upgraded: "§a✓ Улучшен"
+    not-upgraded: "§c✗ Не улучшен"
+
+  # Магнит сообщения
+  magnet:
+    activated-full-set: "§a⚡ Эффект магнита активирован! (Полный сет)"
+    activated-item: "§a⚡ Эффект магнита активирован! (%item%)"
+    deactivated: "§cЭффект магнита отключен!"
+    toggled-on: "§a✓ Магнит включен"
+    toggled-off: "§c✗ Магнит отключен"
+
+  # Крафт сообщения
+  craft:
+    success: "§a✓ Медная броня успешно улучшена железным слитком!"
+    invalid-recipe: "§cНеверный рецепт! Используйте медную броню + железный слиток"
+
+  # Ошибки
+  error:
+    player-not-found: "§cИгрок не найден!"
+    unknown-error: "§cПроизошла ошибка! Свяжитесь с администратором"
+    config-error: "§cОшибка в конфигурации! Проверьте файлы конфига"
+
+  # Тип брони (для сообщений)
+  armor-type:
+    helmet: "шлем"
+    chestplate: "нагрудник"
+    leggings: "штаны"
+    boots: "ботинки"
