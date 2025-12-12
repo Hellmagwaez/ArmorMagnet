@@ -4,7 +4,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.NamespacedKey;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.ItemFlag;
 import com.copperarmor.CopperArmorMagnetPlugin;
+import java.util.List;
+import java.util.ArrayList;
 
 public class NBTUtil {
     private static final NamespacedKey UPGRADED_KEY = new NamespacedKey(CopperArmorMagnetPlugin.getInstance(), "copper_upgraded");
@@ -28,17 +32,53 @@ public class NBTUtil {
     public static ItemStack addVisualEffects(ItemStack item, String prefix, boolean addLore, boolean addGlow) {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            String originalName = meta.hasDisplayName() ? meta.getDisplayName() : item.getType().toString();
-            meta.setDisplayName(prefix + originalName);
+            // ЛОГИКА ПЕРЕВОДА НАЗВАНИЯ
+            String displayName;
+
+            // Определяем тип брони (шлем, нагрудник и т.д.) через ваш ArmorUtil
+            ArmorUtil.ArmorType type = ArmorUtil.ArmorType.fromMaterial(item.getType());
+
+            if (type != null) {
+                // Если тип найден, берем перевод из messages.yml (например, armor-type.helmet -> "шлем")
+                // И делаем первую букву заглавной, если нужно, или берем как есть
+                String translatedName = CopperArmorMagnetPlugin.getInstance().getConfigManager()
+                        .getMessage("armor-type." + type.getName());
+
+                // Если в конфиге пусто или вернулся ключ, используем стандартное название
+                if (translatedName.startsWith("armor-type.")) {
+                    displayName = item.getType().toString();
+                } else {
+                    // Можно добавить "Медный " перед названием, если в конфиге просто "шлем"
+                    // Но лучше настроить messages.yml так: helmet: "Медный шлем"
+                    displayName = translatedName;
+                }
+            } else {
+                displayName = meta.hasDisplayName() ? meta.getDisplayName() : item.getType().toString();
+            }
+
+            // Устанавливаем префикс + переведенное название
+            meta.setDisplayName(prefix + displayName);
 
             if (addLore) {
-                java.util.List<String> lore = meta.hasLore() ? new java.util.ArrayList<>(meta.getLore()) : new java.util.ArrayList<>();
-                lore.add("§7Улучшено железным слитком");
+                List<String> lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<>();
+
+                // Текст лора из конфига
+                String loreText = CopperArmorMagnetPlugin.getInstance().getConfigManager().getConfig()
+                        .getString("appearance.lore-text", "§7Улучшено железным слитком");
+
+                lore.add(loreText);
                 meta.setLore(lore);
             }
 
             if (addGlow) {
-                meta.addEnchant(org.bukkit.enchantments.Enchantment.BINDING_CURSE, 1, true);
+                // Безопасное добавление свечения для 1.21
+                Enchantment glowEnchant = Enchantment.getByKey(NamespacedKey.minecraft("unbreaking"));
+
+                if (glowEnchant != null) {
+                    meta.addEnchant(glowEnchant, 1, true);
+                }
+
+                meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
             }
 
             item.setItemMeta(meta);

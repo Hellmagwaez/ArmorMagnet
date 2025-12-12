@@ -1,8 +1,8 @@
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/listener/EquipListener.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/command/CopperArmorCommand.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/util/ArmorUtil.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/listener/CraftListener.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/util/NBTUtil.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/CopperArmorMagnetPlugin.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/manager/ConfigManager.java
-/tmp/cc-agent/61411846/project/src/main/java/com/copperarmor/manager/MagnetManager.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/manager/ConfigManager.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/listener/EquipListener.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/CopperArmorMagnetPlugin.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/manager/MagnetManager.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/command/CopperArmorCommand.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/util/ArmorUtil.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/util/NBTUtil.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/listener/SmithingListener.java

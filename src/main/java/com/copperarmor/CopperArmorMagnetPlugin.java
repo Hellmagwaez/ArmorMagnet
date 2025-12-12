@@ -1,6 +1,6 @@
 package com.copperarmor;
 
-import com.copperarmor.listener.CraftListener;
+import com.copperarmor.listener.SmithingListener;
 import com.copperarmor.listener.EquipListener;
 import com.copperarmor.manager.ConfigManager;
 import com.copperarmor.manager.MagnetManager;
@@ -39,7 +39,12 @@ public class CopperArmorMagnetPlugin extends JavaPlugin {
     }
 
     private void registerListeners() {
-        getServer().getPluginManager().registerEvents(new CraftListener(this), this);
+        // Удалите CraftListener
+        // getServer().getPluginManager().registerEvents(new CraftListener(this), this);
+
+        // Добавьте SmithingListener
+        getServer().getPluginManager().registerEvents(new com.copperarmor.listener.SmithingListener(this), this);
+
         getServer().getPluginManager().registerEvents(new EquipListener(this), this);
     }
 

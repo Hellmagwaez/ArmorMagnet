@@ -1,8 +1,8 @@
 name: CopperArmorMagnet
-version: 1.0.0
+version: 2.0
 main: com.copperarmor.CopperArmorMagnetPlugin
 description: Плагин для улучшения медной брони с эффектом магнита
-authors: [Developer]
+authors: [HellMagWaez]
 api-version: 1.21
 
 commands:

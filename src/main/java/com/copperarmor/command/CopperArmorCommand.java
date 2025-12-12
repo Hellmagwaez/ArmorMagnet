@@ -22,6 +22,11 @@ public class CopperArmorCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!sender.hasPermission(configManager.getConfig().getString("permissions.use-command", "copperarmor.command"))) {
+            sender.sendMessage(getMessage("command.no-permission"));
+            return true;
+        }
+
         if (args.length == 0) {
             sendHelp(sender);
             return true;
@@ -73,6 +78,7 @@ public class CopperArmorCommand implements CommandExecutor {
         boolean addGlow = configManager.getConfig().getBoolean("appearance.add-glow", true);
 
         NBTUtil.markAsUpgraded(armor);
+        // Текст лора подтянется автоматически из конфига внутри NBTUtil
         NBTUtil.addVisualEffects(armor, prefix, addLore, addGlow);
 
         target.getInventory().addItem(armor);
@@ -113,22 +119,23 @@ public class CopperArmorCommand implements CommandExecutor {
         sender.sendMessage(getMessage("status.header").replace("%player%", target.getName()));
         sender.sendMessage(getMessage("status.helmet")
                 .replace("%status%", ArmorUtil.hasUpgradedHelmet(target) ?
-                    getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
         sender.sendMessage(getMessage("status.chestplate")
                 .replace("%status%", ArmorUtil.hasUpgradedChestplate(target) ?
-                    getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
         sender.sendMessage(getMessage("status.leggings")
                 .replace("%status%", ArmorUtil.hasUpgradedLeggings(target) ?
-                    getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
         sender.sendMessage(getMessage("status.boots")
                 .replace("%status%", ArmorUtil.hasUpgradedBoots(target) ?
-                    getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
         sender.sendMessage(getMessage("status.full-set")
                 .replace("%status%", ArmorUtil.hasFullUpgradedSet(target) ?
-                    getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
         sender.sendMessage(getMessage("status.magnet-active")
                 .replace("%status%", plugin.getMagnetManager().isMagnetActive(target) ?
-                    "§a✓ Активен" : "§c✗ Неактивен"));
+                        getMessage("status.upgraded") : getMessage("status.not-upgraded")));
+        // Тут можно использовать просто "Активен/Не активен", но используем ключи из конфига
         sender.sendMessage(getMessage("status.footer"));
 
         return true;
@@ -143,6 +150,7 @@ public class CopperArmorCommand implements CommandExecutor {
         Player player = (Player) sender;
         plugin.getMagnetManager().toggleMagnetForPlayer(player);
 
+        // Получаем статус напрямую из менеджера после переключения
         if (plugin.getMagnetManager().isMagnetActive(player)) {
             player.sendMessage(getMessage("magnet.toggled-on"));
         } else {

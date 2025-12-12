@@ -14,30 +14,30 @@ magnet:
   full-set-enabled: true
 
   # Включить магнит для каждого элемента отдельно
-  individual-item-enabled: true
+  individual-item-enabled: false
 
   # Скорость притягивания предметов (чем меньше, тем быстрее)
-  pull-speed: 0.3
+  pull-speed: 0.12
 
   # Включить частицы при притягивании
-  particles-enabled: true
+  particles-enabled: false
 
   # Частица эффекта
   particle-type: "DUST"
 
   # Включить звук при подборе предмета
-  sound-enabled: true
+  sound-enabled: false
 
 # Визуальное отличие улучшенной брони
 appearance:
   # Префикс названия улучшенной брони
-  name-prefix: "§6⚡ "
+  name-prefix: "§6"
 
   # Добавлять ли описание (лор) к предмету
   add-lore: true
 
   # Текст описания
-  lore-text: "§7Улучшено железным слитком"
+  lore-text: "§6Магнит"
 
   # Добавлять ли зачарование (визуальное только)
   add-glow: true
@@ -48,7 +48,7 @@ crafting:
   enabled: true
 
   # Сообщение об успешном крафте
-  success-message: "§a✓ Медная броня успешно улучшена!"
+  success-message: "§aМедная броня успешно улучшена!"
 
 # Разрешения
 permissions:
