@@ -4,5 +4,6 @@
 /home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/manager/MagnetManager.java
 /home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/command/CopperArmorCommand.java
 /home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/util/ArmorUtil.java
+/home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/listener/CraftListener.java
 /home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/util/NBTUtil.java
 /home/hellmagwaez/IdeaProjects/ArmorMagnet/src/main/java/com/copperarmor/listener/SmithingListener.java

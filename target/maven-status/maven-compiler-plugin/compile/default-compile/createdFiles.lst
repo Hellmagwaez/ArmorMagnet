@@ -1,9 +1,10 @@
+com/copperarmor/listener/SmithingListener.class
+com/copperarmor/manager/MagnetManager.class
+com/copperarmor/util/ArmorUtil.class
 com/copperarmor/command/CopperArmorCommand.class
 com/copperarmor/CopperArmorMagnetPlugin.class
 com/copperarmor/util/NBTUtil.class
 com/copperarmor/listener/EquipListener.class
-com/copperarmor/listener/SmithingListener.class
-com/copperarmor/manager/MagnetManager.class
+com/copperarmor/listener/CraftListener.class
 com/copperarmor/manager/ConfigManager.class
 com/copperarmor/util/ArmorUtil$ArmorType.class
-com/copperarmor/util/ArmorUtil.class
